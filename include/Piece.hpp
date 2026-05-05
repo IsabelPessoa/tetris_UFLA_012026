@@ -10,7 +10,9 @@ private:
     int colorID;
     sf::Color pieceColor;
 
+    sf::Texture* texture;
+
 public:
-    Piece(int type);
+    Piece(int type, sf::Texture* tex);
     void draw(sf::RenderWindow& window);
 };

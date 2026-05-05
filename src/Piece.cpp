@@ -2,7 +2,7 @@
 #include "Piece.hpp"
 #include "Error_mensages.hpp"
 
-Piece::Piece(int type) : x(3), y(0), colorID(type){
+Piece::Piece(int type, sf::Texture* tex) : x(3), y(0), colorID(type){
 
     // Inicialização da matriz em zeros
     for (int i = 0; i < SIZE; i++) {
@@ -71,7 +71,7 @@ Piece::Piece(int type) : x(3), y(0), colorID(type){
 void Piece::draw(sf::RenderWindow& window){
     sf::RectangleShape block(sf::Vector2f(32.f, 32.f));
 
-    block.setFillColor(pieceColor);
+    block.setTexture(texture);
 
     for (int i = 0; i < SIZE; i++) {
         for (int j = 0; j < SIZE; j++) {
